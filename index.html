@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: linear-gradient(to bottom, #60a5fa, #3b82f6);
+    }
+  </style>
+</head>
+
+<body class="text-gray-800">
+  <!-- Sidebar Menu -->
+  <div id="sidebar" class="fixed top-0 left-0 h-full w-0 bg-white shadow-lg z-50 overflow-x-hidden transition-all duration-300">
+    <button onclick="toggleSidebar()" class="absolute top-4 right-4 text-xl">&times;</button>
+    <div class="flex flex-col mt-16 space-y-4 px-6">
+      <a href="#home" class="text-lg font-medium hover:text-blue-600">Home</a>
+      <a href="#cv" class="text-lg font-medium hover:text-blue-600">CV</a>
+      <a href="#contact" class="text-lg font-medium hover:text-blue-600">Contact</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 w-full bg-white/30 backdrop-blur-md z-40">
+    <nav class="flex justify-start p-4">
+      <button onclick="toggleSidebar()" class="text-lg font-medium px-4 py-2 rounded hover:bg-white/70 transition">Menu</button>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="min-h-screen flex items-center justify-center">
+    <h1 class="text-6xl md:text-7xl font-bold text-white drop-shadow-xl">Syed Shafiul Alam</h1>
+  </section>
+
+  <!-- River Timeline -->
+  <section id="cv" class="py-20 bg-white/80">
+    <div class="max-w-4xl mx-auto px-4 relative timeline">
+      <div class="space-y-12 relative">
+        <div class="flex items-start gap-6">
+          <div class="w-6 h-6 bg-blue-500 rounded-full mt-1 z-10"></div>
+          <div>
+            <span class="text-xl font-semibold text-blue-600">2020</span>
+            <p class="text-gray-700">Graduated with a degree in Computer Science from XYZ University.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="w-6 h-6 bg-blue-500 rounded-full mt-1 z-10"></div>
+          <div>
+            <span class="text-xl font-semibold text-blue-600">2021</span>
+            <p class="text-gray-700">Started working at ABC Tech as a Frontend Developer.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-6">
+          <div class="w-6 h-6 bg-blue-500 rounded-full mt-1 z-10"></div>
+          <div>
+            <span class="text-xl font-semibold text-blue-600">2023</span>
+            <p class="text-gray-700">Freelanced for various international clients in web design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-gray-50 py-20">
+    <div class="max-w-xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-4">Get in Touch</h2>
+      <p class="mb-6 text-gray-600">Email: you@example.com</p>
+      <p class="mb-6 text-gray-600">Phone: +123 456 7890</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white text-center py-4 shadow-inner">
+    <p class="text-gray-600">&copy; 2025 Your Name. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.style.width = sidebar.style.width === '16rem' ? '0' : '16rem';
+    }
+  </script>
+</body>
+
+</html>
